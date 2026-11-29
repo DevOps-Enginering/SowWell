@@ -16,8 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.http import JsonResponse
+
+def index(request):
+    return JsonResponse({"service": "api", "status": "ok"})
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("", index),
+    path("admin/", admin.site.urls),
     path("api/auth/", include("accounts.urls")),
 ]
