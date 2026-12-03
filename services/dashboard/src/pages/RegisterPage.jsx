@@ -69,6 +69,7 @@ export function RegisterPage() {
   }
 
   if (status === 'authenticated') {
+    // Registration logs the user in, so send them straight to the SowWell home.
     return <Navigate to="/" replace />
   }
 

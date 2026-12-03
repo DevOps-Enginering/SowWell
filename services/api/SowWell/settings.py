@@ -10,9 +10,10 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
-from pathlib import Path
+import os
 
 from datetime import timedelta
+from pathlib import Path
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
@@ -32,7 +33,15 @@ SECRET_KEY = 'django-insecure-#4kv3dq6$8!(a-(#lk55m^1dmpfzp8s099^gt=lnudp)!qm!#0
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+# Hosts Django is allowed to serve. Override with DJANGO_ALLOWED_HOSTS
+# (comma-separated) so containers and LAN clients can reach the API.
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get(
+        "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,backend"
+    ).split(",")
+    if host.strip()
+]
 
 
 # Application definition

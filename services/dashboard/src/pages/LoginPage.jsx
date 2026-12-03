@@ -37,6 +37,7 @@ export function LoginPage() {
   }
 
   if (status === 'authenticated') {
+    // Signed-in users land on the SowWell home page after signing in.
     return <Navigate to={location.state?.from ?? '/'} replace />
   }
 
