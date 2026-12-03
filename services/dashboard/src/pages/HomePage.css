@@ -48,6 +48,9 @@
 .home-sidebar {
   position: sticky;
   top: 84px;
+  /* Allow the sidebar to shrink so the mobile nav scrolls instead of
+   * stretching the whole dashboard wider than the viewport. */
+  min-width: 0;
 }
 
 .home-nav-list {
@@ -57,7 +60,9 @@
 }
 
 .home-nav-link {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 10px 12px;
   border-radius: 10px;
   color: var(--text);
@@ -73,6 +78,26 @@
 
 .home-nav-link.active {
   background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Icons sit to the left of each label and follow the link's state. */
+.home-nav-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text);
+}
+
+.home-nav-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.home-nav-link:hover .home-nav-icon {
+  color: var(--text-h);
+}
+
+.home-nav-link.active .home-nav-icon {
   color: var(--accent);
 }
 
@@ -101,6 +126,8 @@
   .home-nav-list {
     flex-direction: row;
     overflow-x: auto;
+    width: 100%;
+    min-width: 0;
     padding-bottom: 6px;
   }
 

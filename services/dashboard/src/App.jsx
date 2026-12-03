@@ -5,6 +5,14 @@ import { LoginPage } from './pages/LoginPage'
 import { OverviewPage } from './pages/OverviewPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { SectionPage } from './pages/SectionPage'
+import {
+  CropsPage,
+  FarmsPage,
+  FinancePage,
+  InventoryPage,
+  LivestockPage,
+  ReportsPage,
+} from './pages/SectionPages'
 import './App.css'
 
 function App() {
@@ -24,60 +32,12 @@ function App() {
         }
       >
         <Route index element={<OverviewPage />} />
-        <Route
-          path="farms"
-          element={
-            <SectionPage
-              title="Farms & Fields"
-              description="Keep track of your farm and its fields."
-            />
-          }
-        />
-        <Route
-          path="crops"
-          element={
-            <SectionPage
-              title="Crop Management"
-              description="Plan and follow your crops through the season."
-            />
-          }
-        />
-        <Route
-          path="livestock"
-          element={
-            <SectionPage
-              title="Livestock Management"
-              description="Keep simple records for your animals."
-            />
-          }
-        />
-        <Route
-          path="inventory"
-          element={
-            <SectionPage
-              title="Inventory"
-              description="Track the supplies and tools you rely on."
-            />
-          }
-        />
-        <Route
-          path="finance"
-          element={
-            <SectionPage
-              title="Finance & Expenses"
-              description="See where money comes in and goes out."
-            />
-          }
-        />
-        <Route
-          path="reports"
-          element={
-            <SectionPage
-              title="Reports & Analytics"
-              description="Turn your records into useful insights."
-            />
-          }
-        />
+        <Route path="farms" element={<FarmsPage />} />
+        <Route path="crops" element={<CropsPage />} />
+        <Route path="livestock" element={<LivestockPage />} />
+        <Route path="inventory" element={<InventoryPage />} />
+        <Route path="finance" element={<FinancePage />} />
+        <Route path="reports" element={<ReportsPage />} />
         <Route
           path="settings"
           element={
