@@ -1,0 +1,19 @@
+# Runs the API and dashboard on one Docker network. The API service is named
+# "backend" so the dashboard's nginx proxy (http://backend:8003) can resolve it.
+services:
+  backend:
+    build: ./api
+    # Apply migrations before starting, otherwise auth endpoints have no tables.
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8003"
+    ports:
+      - "8003:8003"
+    environment:
+      # Includes the host LAN IP so the dashboard works from other devices.
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,backend,192.168.5.38"
+
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
