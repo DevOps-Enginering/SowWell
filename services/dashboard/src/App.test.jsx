@@ -45,6 +45,14 @@ describe('account dashboard', () => {
     ).toBeInTheDocument()
   })
 
+  it('sends unknown routes to the login page for anonymous visitors', async () => {
+    renderApp('/dashboard')
+
+    expect(
+      await screen.findByRole('heading', { name: /welcome back/i }),
+    ).toBeInTheDocument()
+  })
+
   it('validates the login form', async () => {
     renderApp('/login')
 
@@ -72,8 +80,9 @@ describe('account dashboard', () => {
     })
     fireEvent.click(screen.getByRole('button', { name: /sign in/i }))
 
+    // A successful login lands on the protected dashboard home (Overview).
     expect(
-      await screen.findByRole('heading', { name: /welcome back, demo/i }),
+      await screen.findByRole('heading', { name: /today's overview/i }),
     ).toBeInTheDocument()
     expect(screen.getAllByText('demo@example.com').length).toBeGreaterThan(0)
   })

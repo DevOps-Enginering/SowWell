@@ -1,0 +1,110 @@
+/*
+ * Agriculture accent and dashboard layout for the signed-in area.
+ * Scoped to `.home` so the auth screens keep their default palette.
+ */
+
+.home {
+  --accent: #2f7d32;
+  --accent-hover: #256428;
+  --accent-soft: rgba(47, 125, 50, 0.12);
+
+  /* Always render the dashboard on a soft light theme, even when the OS
+   * prefers dark mode. These override the global :root dark variables. */
+  --bg: #eef0e9;
+  --surface: #ffffff;
+  --surface-2: #e9ece2;
+  --border: #d3d8cb;
+  --text: #444b41;
+  --text-h: #1a1e18;
+
+  color-scheme: light;
+  min-height: 100svh;
+  background: var(--bg);
+}
+
+/* Give the SowWell mark a green gradient on the home dashboard. */
+.home .brand-mark {
+  background: linear-gradient(135deg, var(--accent), #7cc576);
+}
+
+/* Body: sidebar on the left, routed section content on the right. */
+.home-body {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 28px;
+  width: calc(100% - 32px);
+  max-width: 1220px;
+  margin: 12px auto 48px;
+  padding: 22px;
+  align-items: start;
+
+  /* A visible outer frame gives the dashboard a defined edge against the
+   * softer page background. */
+  border: 1.5px solid #3f4a37;
+  border-radius: 22px;
+  background: #f6f7f2;
+}
+
+.home-sidebar {
+  position: sticky;
+  top: 84px;
+}
+
+.home-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.home-nav-link {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-nav-link:hover {
+  background: var(--surface-2);
+  color: var(--text-h);
+  text-decoration: none;
+}
+
+.home-nav-link.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.home-content {
+  min-width: 0;
+}
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* On small screens the sidebar becomes a horizontal, scrollable row. */
+@media (max-width: 860px) {
+  .home-body {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px 18px 48px;
+  }
+
+  .home-sidebar {
+    position: static;
+  }
+
+  .home-nav-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  .home-nav-link {
+    white-space: nowrap;
+  }
+}
