@@ -83,13 +83,13 @@ describe('account dashboard', () => {
 
     // A successful login lands on the protected dashboard home (Overview).
     expect(
-      await screen.findByRole('heading', { name: /today's overview/i }),
+      await screen.findByRole('heading', { name: /your overview/i }),
     ).toBeInTheDocument()
 
-    // The dashboard renders its KPI, task and finance widgets, and ends at
+    // The dashboard renders its KPI, weather and finance widgets, and ends at
     // Reports & Finance. Detail cards live on their own section pages.
     expect(screen.getByText('Total farms')).toBeInTheDocument()
-    expect(screen.getByText('Irrigate North field')).toBeInTheDocument()
+    expect(screen.getByText('Partly cloudy')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /reports & finance/i })).toBeInTheDocument()
     expect(screen.queryByText('Green Valley Farm')).not.toBeInTheDocument()
   })
@@ -114,7 +114,7 @@ describe('account dashboard', () => {
     fireEvent.click(screen.getByRole('button', { name: /sign in/i }))
 
     expect(
-      await screen.findByRole('heading', { name: /today's overview/i }),
+      await screen.findByRole('heading', { name: /your overview/i }),
     ).toBeInTheDocument()
     expect(screen.getByText(/no farm metrics yet/i)).toBeInTheDocument()
     expect(
@@ -143,7 +143,7 @@ describe('account dashboard', () => {
     })
     fireEvent.click(screen.getByRole('button', { name: /sign in/i }))
 
-    await screen.findByRole('heading', { name: /today's overview/i })
+    await screen.findByRole('heading', { name: /your overview/i })
     fireEvent.click(screen.getByRole('link', { name: /farms & fields/i }))
 
     expect(

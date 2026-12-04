@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   ACTIVITY,
-  ALERTS,
   CROPS,
   FARMS,
   FINANCE,
@@ -9,7 +8,6 @@ import {
   INVENTORY,
   KPIS,
   LIVESTOCK,
-  TASKS,
   WEATHER,
 } from '../data/mockDashboard'
 
@@ -61,8 +59,6 @@ export function useMockOverview() {
       headline: isEmpty ? null : HEADLINE,
       kpis: isEmpty ? [] : KPIS,
       weather: isEmpty ? null : WEATHER,
-      tasks: isEmpty ? [] : TASKS,
-      alerts: isEmpty ? [] : ALERTS,
       farms: isEmpty ? [] : FARMS,
       crops: isEmpty ? [] : CROPS,
       livestock: isEmpty ? null : LIVESTOCK,

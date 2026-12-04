@@ -16,7 +16,7 @@ export function OverviewPage() {
             <span className="eyebrow-dot" aria-hidden="true" />
             {data.headline ?? 'Farm overview'}
           </p>
-          <h1>Here's today's overview.</h1>
+          <h1>Here's your overview.</h1>
         </div>
 
         <Link to="/reports" className="btn btn-secondary">

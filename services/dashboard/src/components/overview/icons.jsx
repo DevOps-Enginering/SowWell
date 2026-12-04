@@ -38,13 +38,6 @@ const PATHS = {
       <path d="M9 22v-1M13 22v-1M17 22v-1" />
     </>
   ),
-  tasks: (
-    <>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="m8 10 2 2 4-4" />
-      <path d="M8 16h8" />
-    </>
-  ),
   inventory: (
     <>
       <path d="M21 8V7l-9-4-9 4v1" />
@@ -54,12 +47,6 @@ const PATHS = {
     </>
   ),
   activity: <path d="M3 12h4l2 6 4-12 2 6h6" />,
-  alert: (
-    <>
-      <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
-      <path d="M12 9v4M12 17h.01" />
-    </>
-  ),
   harvest: (
     <>
       <path d="M12 22V8" />
@@ -89,27 +76,6 @@ const PATHS = {
     </>
   ),
   humidity: <path d="M12 2.7 6.6 9a6.5 6.5 0 1 0 10.8 0Z" />,
-  irrigation: (
-    <>
-      <path d="M12 2.7 6.6 9a6.5 6.5 0 1 0 10.8 0Z" />
-      <path d="M9 13h6" />
-    </>
-  ),
-  spraying: (
-    <>
-      <path d="M9 3h6l1 5H8l1-5Z" />
-      <path d="M7 8h10v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8Z" />
-      <path d="M17 5h3M18 8h2" />
-    </>
-  ),
-  vaccination: (
-    <>
-      <path d="m14 3 7 7" />
-      <path d="m17 6 3 3" />
-      <path d="M12 8 4 16v4h4l8-8" />
-      <path d="m9 11 4 4" />
-    </>
-  ),
   spray: (
     <>
       <path d="M9 3h6l1 5H8l1-5Z" />
@@ -124,7 +90,6 @@ const PATHS = {
     </>
   ),
   cloud: <path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.2 9.2 4.5 4.5 0 0 0 6.5 19Z" />,
-  check: <path d="m5 12 5 5L20 7" />,
   up: <path d="M12 19V5M5 12l7-7 7 7" />,
   down: <path d="M12 5v14M19 12l-7 7-7-7" />,
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,

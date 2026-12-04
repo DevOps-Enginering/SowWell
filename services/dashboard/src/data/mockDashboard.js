@@ -72,34 +72,6 @@ export const WEATHER = {
   ],
 }
 
-export const TASKS = [
-  { id: 1, title: 'Irrigate North field', type: 'irrigation', due: '06:30', done: false },
-  { id: 2, title: 'Spray tomato plot', type: 'spraying', due: '08:00', done: false },
-  { id: 3, title: 'Vaccinate goats', type: 'vaccination', due: '10:30', done: true },
-  { id: 4, title: 'Harvest maize block B', type: 'harvest', due: '14:00', done: false },
-]
-
-export const ALERTS = [
-  {
-    id: 1,
-    level: 'danger',
-    title: 'Overdue task: fertilize West field',
-    detail: '2 days past due',
-  },
-  {
-    id: 2,
-    level: 'warning',
-    title: 'Low stock: NPK fertilizer',
-    detail: '18 kg left (minimum 50 kg)',
-  },
-  {
-    id: 3,
-    level: 'info',
-    title: 'Disease risk: humid spell ahead',
-    detail: 'Watch the tomato plot for blight',
-  },
-]
-
 export const FARMS = [
   { id: 1, name: 'Green Valley Farm', area: 52, status: 'Healthy', statusTone: 'good' },
   { id: 2, name: 'Riverside Fields', area: 44, status: 'Needs attention', statusTone: 'warn' },
